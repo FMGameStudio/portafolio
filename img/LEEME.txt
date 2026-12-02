@@ -1,0 +1,8 @@
+Pon aquí las capturas y videos de tus proyectos.
+
+- Imágenes: .jpg o .webp de unos 1600 px de ancho (por ejemplo btl-1.jpg).
+- Videos: mejor súbelos a YouTube y pega el enlace en index.html.
+  Si usas un .mp4 aquí, que sea corto (menos de 50 MB).
+
+Luego, en index.html, agrégalas al proyecto:
+    imagenes: ["img/btl-1.jpg", "img/btl-2.jpg"],

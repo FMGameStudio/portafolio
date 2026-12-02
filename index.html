@@ -5,48 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariano | Desarrollador de videojuegos</title>
 <meta name="description" content="Portafolio de Mariano: videojuegos en Unity y C#, un motor propio en C++ y apps para Android.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <script>
 /* ============================================================================
    TU PORTAFOLIO  ·  Todo lo que tienes que editar está en este bloque.
    ----------------------------------------------------------------------------
-   - Cada texto puede ir en español y en inglés: { es: "...", en: "..." }.
-     Si no pones el inglés, se muestra el español.
-   - Si dejas un enlace vacío (""), ese botón no aparece.
-   - Las imágenes van en la carpeta img/  (por ejemplo "img/btl-1.jpg").
-     Usa .jpg o .webp de unos 1600 px de ancho para que cargue rápido.
-   - Video: pega el enlace de YouTube (normal o de "Compartir") o un .mp4
-     que pongas en la carpeta img/.
-   - Para agregar un proyecto: copia uno completo, desde { hasta },
-     y cambia sus datos. El orden aquí es el orden en la página.
-   - estado: "desarrollo"  (señal amarilla)
-             "terminado"   (señal verde)
-             "escuela"     (señal azul)
+   - Textos en dos idiomas: { es: "...", en: "..." }. Si falta el inglés,
+     se muestra el español.
+   - Un enlace vacío ("") no se muestra.
+   - Imágenes en la carpeta img/ (por ejemplo "img/btl-fondo.jpg").
+       fondo:   imagen horizontal grande (1920 x 1080) para la portada y la sección.
+       portada: imagen vertical (800 x 1000) para "Todos mis proyectos".
+       imagenes: capturas horizontales (1600 x 900).
+   - video: enlace de YouTube (normal o de "Compartir"). Si es un .mp4 corto
+     en img/, también se usa de fondo animado en la sección del proyecto.
+   - color: el color de los botones de ese proyecto (como cada juego en la web
+     de Rockstar). Usa colores claros: se ven sobre negro.
+   - estado: "desarrollo", "terminado" o "escuela".
+   - enPortada: true = sale en el carrusel grande de arriba.
    ========================================================================== */
 
 const PERFIL = {
-  nombre: "Mariano",              // agrega tu apellido: "Mariano ..."
+  nombre: "Mariano",                       // agrega tu apellido
   rol: { es: "Desarrollador de videojuegos", en: "Game developer" },
   bio: {
     es: "Hago juegos en Unity y C#, y estoy construyendo mi propio motor en C++. Me interesan los mundos abiertos, los autos y las herramientas que hacen más rápido el trabajo de un equipo.",
     en: "I make games in Unity and C#, and I'm building my own engine in C++. I'm into open worlds, cars, and tools that make a team's work faster."
   },
-  correo: "",                     // tu@correo.com
-  github: "",                     // https://github.com/tu-usuario
-  itch: "",                       // https://tu-usuario.itch.io
-  linkedin: "",                   // https://www.linkedin.com/in/tu-perfil
+  fondo: "",                               // imagen para tu presentación (opcional)
+  correo: "",                              // tu@correo.com
+  github: "",                              // https://github.com/tu-usuario
+  itch: "",                                // https://tu-usuario.itch.io
+  linkedin: "",                            // https://www.linkedin.com/in/tu-perfil
   estudio: "https://fmgamestudio.github.io/HardFMGames/",
   herramientas: ["Unity", "C#", "C++", "OpenGL", "CMake", "Kotlin", "Jetpack Compose", "Android", "Git y GitHub"]
 };
 
+// Lo último que has hecho (como el "Newswire"). Se muestran las 5 más recientes.
+const NOVEDADES = [
+  {
+    fecha: "2026-12-01", proyecto: "FM Engine",
+    titulo: { es: "Gizmos para mover, rotar y escalar, y selección con clic", en: "Move, rotate and scale gizmos, plus click-to-select" },
+    imagen: "", url: ""
+  },
+  {
+    fecha: "2026-12-01", proyecto: "FM Engine",
+    titulo: { es: "El editor ya genera la build del juego, lista para distribuir", en: "The editor now builds a ready-to-ship game" },
+    imagen: "", url: ""
+  },
+  {
+    fecha: "2026-12-01", proyecto: "FM Engine",
+    titulo: { es: "Scripts en C++ que se recargan al guardar, sin cerrar el editor", en: "C++ scripts that hot-reload on save, without closing the editor" },
+    imagen: "", url: ""
+  }
+];
+
 const PROYECTOS = [
   {
+    id: "beyond-the-limits",
     titulo: "Beyond The Limits",
-    anio: "",                     // por ejemplo "2024–2026"
+    eslogan: { es: "Mundo abierto en Beyond City", en: "Open world in Beyond City" },
+    anio: "",
     estado: "desarrollo",
+    color: "#ffc28a",
+    enPortada: true,
     resumen: {
       es: "Juego de mundo abierto de manejo y acción en Beyond City, una ciudad con zonas como Central City, Brookpine, DeertrailPark y BlueWave Beach. Lo desarrollo en Unity con FM Game Studio.",
       en: "Open-world driving and action game set in Beyond City, with districts like Central City, Brookpine, DeertrailPark and BlueWave Beach. Built in Unity with FM Game Studio."
@@ -66,16 +92,19 @@ const PROYECTOS = [
       ]
     },
     tecnologias: ["Unity", "C#", "Input System"],
-    video: "",                    // enlace de YouTube del tráiler o un gameplay
-    imagenes: [],                 // ["img/btl-1.jpg", "img/btl-2.jpg"]
+    video: "", fondo: "", portada: "", imagenes: [],
     enlaces: [
       { texto: { es: "Ver en Steam", en: "View on Steam" }, url: "https://store.steampowered.com/app/3522660/" }
     ]
   },
   {
+    id: "fm-engine",
     titulo: "FM Engine",
+    eslogan: { es: "Mi propio motor en C++", en: "My own engine in C++" },
     anio: "",
     estado: "desarrollo",
+    color: "#9fdcff",
+    enPortada: true,
     resumen: {
       es: "Motor de videojuegos propio en C++20 y OpenGL 4.5, con un editor al estilo de Unity. Es mi laboratorio para entender la tecnología detrás de un juego de mundo abierto.",
       en: "My own game engine in C++20 and OpenGL 4.5, with a Unity-style editor. It's my lab for understanding the technology behind an open-world game."
@@ -95,28 +124,34 @@ const PROYECTOS = [
       ]
     },
     tecnologias: ["C++20", "OpenGL 4.5", "CMake", "Dear ImGui"],
-    video: "",
-    imagenes: [],
+    video: "", fondo: "", portada: "", imagenes: [],
     enlaces: []
   },
   {
+    id: "cityraid",
     titulo: "CityRaid",
+    eslogan: { es: "", en: "" },
     anio: "",
     estado: "desarrollo",
+    color: "#ffa3a3",
+    enPortada: false,
     resumen: {
-      es: "Juego para Android hecho en Unity 6.",   // escribe de qué trata
+      es: "Juego para Android hecho en Unity 6.",      // escribe de qué trata
       en: "Android game made in Unity 6."
     },
     destacado: { es: [], en: [] },
     tecnologias: ["Unity 6", "C#", "Android"],
-    video: "",
-    imagenes: [],
+    video: "", fondo: "", portada: "", imagenes: [],
     enlaces: []
   },
   {
+    id: "mathblazequiz",
     titulo: "MathBlazeQuiz",
+    eslogan: { es: "", en: "" },
     anio: "",
-    estado: "desarrollo",         // cámbialo a "terminado" cuando esté en Google Play
+    estado: "desarrollo",                    // "terminado" cuando esté en Google Play
+    color: "#ffe08a",
+    enPortada: false,
     resumen: {
       es: "App para Android para practicar las tablas de multiplicar del 1 al 10, con preguntas al azar, vidas y experiencia.",
       en: "Android app to practice the multiplication tables from 1 to 10, with random questions, lives and experience points."
@@ -134,23 +169,25 @@ const PROYECTOS = [
       ]
     },
     tecnologias: ["Kotlin", "Jetpack Compose", "Android"],
-    video: "",
-    imagenes: [],
-    enlaces: []                   // { texto: { es: "Descargar en Google Play", en: "Get it on Google Play" }, url: "..." }
+    video: "", fondo: "", portada: "", imagenes: [],
+    enlaces: []
   },
   {
+    id: "sort-x",
     titulo: "Sort X",
+    eslogan: { es: "", en: "" },
     anio: "",
     estado: "escuela",
+    color: "#cbb8f5",
+    enPortada: false,
     resumen: {
       es: "Proyecto escolar hecho en Unity y terminado de principio a fin.",   // escribe de qué trata
       en: "School project made in Unity, finished from start to end."
     },
     destacado: { es: [], en: [] },
     tecnologias: ["Unity", "C#"],
-    video: "",
-    imagenes: [],
-    enlaces: []                   // { texto: { es: "Jugar en itch.io", en: "Play on itch.io" }, url: "https://..." }
+    video: "", fondo: "", portada: "", imagenes: [],
+    enlaces: []                              // { texto: { es: "Jugar en itch.io", en: "Play on itch.io" }, url: "..." }
   }
 ];
 /* ======================  Fin de lo que tienes que editar  ====================== */
@@ -158,431 +195,648 @@ const PROYECTOS = [
 
 <style>
   :root {
-    --asfalto: #26282b;
-    --asfalto-claro: #303337;
-    --asfalto-oscuro: #1d1f22;
-    --verde: #0e6b45;
-    --verde-oscuro: #0a5435;
-    --blanco: #f4f6f1;
-    --gris: #a7acb1;
-    --poste: #8a9096;
-    --amarillo: #f2c230;
-    --azul: #1f5aa6;
-    --ancho: 1120px;
+    --negro: #000;
+    --panel: #121212;
+    --panel-claro: #1c1c1c;
+    --texto: #e8e8e8;
+    --blanco: #fdfdfd;
+    --gris: #9a9a9a;
+    --gris-claro: #cecece;
+    --linea: rgba(255, 255, 255, 0.5);
+    --margen: clamp(20px, 5.4vw, 80px);
+    --desarrollo: #f2c230;
+    --terminado: #3ccf7a;
+    --escuela: #6aa8ff;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
-    margin: 0;
-    background: var(--asfalto);
-    color: var(--blanco);
-    font-family: "Overpass", "Highway Gothic", system-ui, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    margin: 0; background: var(--negro); color: var(--texto);
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem; line-height: 1.55; letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
   }
-
   a { color: inherit; }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--amarillo);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; border-radius: 6px; }
 
-  .contenedor { width: min(var(--ancho), 100% - 40px); margin-inline: auto; }
-
-  /* --- Idioma --------------------------------------------------------------- */
-  .idioma {
-    position: absolute; top: 16px; right: 20px;
-    display: flex; gap: 4px;
+  /* --- Botones: píldoras como en la web de Rockstar ---------------------------------- */
+  .pildora {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 52px; padding: 0 26px; border-radius: 1000px;
+    font-family: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1; letter-spacing: -0.005em;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    border: 0; background: var(--acento, var(--blanco)); color: #0a0a0a;
+    transition: filter 0.15s;
   }
+  .pildora:hover { filter: brightness(1.08); }
+  .pildora.contorno { background: transparent; color: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea); }
+  .pildora.contorno:hover { box-shadow: inset 0 0 0 1px var(--blanco); filter: none; }
+  .pildora.blanca { background: rgba(255, 255, 255, 0.92); }
+  .pildora svg { width: 18px; height: 18px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* --- Encabezado ------------------------------------------------------------------ */
+  .encabezado {
+    position: fixed; inset: 0 0 auto 0; z-index: 20; height: 76px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 0 var(--margen);
+    background: linear-gradient(rgba(0, 0, 0, 0.55), transparent);
+    transition: background 0.25s;
+  }
+  .encabezado.solido { background: rgba(0, 0, 0, 0.92); }
+  .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+  .marca svg { width: 30px; height: 34px; }
+  .menu { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .menu a {
+    text-decoration: none; text-transform: uppercase; font-weight: 700;
+    font-size: 0.9375rem; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.8);
+  }
+  .menu a:hover { color: var(--blanco); }
+  .acciones { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+  .idioma { display: inline-flex; border-radius: 1000px; box-shadow: inset 0 0 0 1px var(--linea); padding: 3px; }
   .idioma button {
-    font-family: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1;
-    color: var(--gris); background: transparent;
-    border: 2px solid transparent; border-radius: 6px;
-    padding: 7px 10px 5px; cursor: pointer;
+    font-family: inherit; font-size: 0.875rem; font-weight: 700; color: var(--gris-claro);
+    background: transparent; border: 0; border-radius: 1000px; padding: 8px 12px; cursor: pointer;
   }
-  .idioma button[aria-pressed="true"] { color: var(--blanco); border-color: var(--poste); }
+  .idioma button[aria-pressed="true"] { background: var(--blanco); color: #0a0a0a; }
+  .boton-menu { display: none; }
 
-  /* --- Portada: la señal de carretera ------------------------------------------ */
-  .portada { padding: 88px 0 0; }
-  .senal-poste { position: relative; max-width: 880px; }
-  .senal-poste::before, .senal-poste::after {
-    /* los dos postes que sostienen la señal */
-    content: ""; position: absolute; top: 60%; width: 14px; height: calc(40% + 110px);
-    background: linear-gradient(90deg, #6f757b, var(--poste) 40%, #a3a9ae 60%, #6f757b);
-    z-index: 0;
+  /* --- Portada: carrusel a pantalla completa ---------------------------------------------- */
+  .portada { position: relative; height: min(92vh, 860px); min-height: 560px; overflow: hidden; }
+  .diapositiva {
+    position: absolute; inset: 0; opacity: 0; visibility: hidden;
+    transition: opacity 0.9s ease, visibility 0.9s;
   }
-  .senal-poste::before { left: 22%; }
-  .senal-poste::after { right: 22%; }
-
-  .senal {
-    position: relative; z-index: 1;
-    background: var(--verde);
-    border-radius: 16px;
-    padding: 9px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
-    animation: colgar 0.7s cubic-bezier(.2, .9, .3, 1.15) both;
-  }
-  @keyframes colgar { from { transform: translateY(-18px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .senal { animation: none; } }
-
-  .senal-marco {
-    border: 4px solid var(--blanco);
-    border-radius: 10px;
-    padding: clamp(22px, 4vw, 40px) clamp(22px, 4.5vw, 46px) clamp(20px, 3.5vw, 34px);
-  }
-  .senal-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-  .senal h1 {
-    margin: 0;
-    font-size: clamp(2.6rem, 8vw, 5.6rem);
-    font-weight: 800; line-height: 0.95; letter-spacing: -0.01em;
-  }
-  .senal .rol { margin: 12px 0 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 600; }
-  .escudo { flex: none; width: clamp(48px, 8vw, 66px); height: auto; margin-top: 4px; }
-
-  .destinos {
-    list-style: none; margin: 26px 0 0; padding: 22px 0 0;
-    border-top: 3px solid var(--blanco);
-    display: flex; flex-wrap: wrap; gap: 14px 34px;
-  }
-  .destinos a {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 1.2rem; font-weight: 800; text-decoration: none;
-    padding: 2px 0;
-  }
-  .destinos a:hover span { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .destinos svg { width: 26px; height: 26px; flex: none; }
-
-  .bio {
-    position: relative; z-index: 1;
-    max-width: 62ch; margin: 140px 0 0; color: var(--blanco);
-    font-size: 1.15rem;
-  }
-  .bio a { color: var(--blanco); text-decoration-color: var(--amarillo); text-underline-offset: 4px; }
-
-  /* --- Línea de carril: separa secciones y proyectos ------------------------------ */
-  .carril {
-    height: 6px; border: 0; margin: 72px 0;
-    background: repeating-linear-gradient(90deg, var(--amarillo) 0 46px, transparent 46px 86px);
-    opacity: 0.85;
-  }
-
-  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; margin: 0 0 8px; }
-  .seccion-nota { color: var(--gris); margin: 0 0 44px; max-width: 62ch; }
-
-  /* --- Proyectos ------------------------------------------------------------------ */
-  .proyecto {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 28px 44px; align-items: start;
-  }
-  /* Entre proyectos, la línea es más discreta que entre secciones */
-  #lista-proyectos .carril { height: 4px; margin: 64px 0; opacity: 0.4; }
-
-  .medios { min-width: 0; }
-  .pantalla {
-    aspect-ratio: 16 / 9; width: 100%;
-    background: var(--asfalto-oscuro);
-    border-radius: 10px; overflow: hidden;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
-  }
-  .pantalla img, .pantalla video, .pantalla iframe {
-    width: 100%; height: 100%; display: block; border: 0; object-fit: cover; background: #000;
-  }
-  .pantalla video { object-fit: contain; }
-
-  /* Sin capturas todavía: una "carretera" con el nombre del proyecto */
-  .sin-imagen {
-    width: 100%; height: 100%;
-    display: grid; place-items: center; text-align: center; padding: 24px;
+  .diapositiva.activa { opacity: 1; visibility: visible; }
+  .fondo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .fondo::after {
+    content: ""; position: absolute; inset: 0;
     background:
-      repeating-linear-gradient(90deg, var(--amarillo) 0 40px, transparent 40px 76px) center 78% / 100% 5px no-repeat,
-      linear-gradient(180deg, #2e3135 0%, var(--asfalto-oscuro) 100%);
-    color: #4d5258; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1;
+      linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 75%),
+      linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 45%);
+  }
+  /* Sin imagen todavía: luz del color del proyecto y su nombre gigante de fondo */
+  .fondo.vacio {
+    background:
+      radial-gradient(ellipse 60% 70% at 72% 38%, color-mix(in srgb, var(--acento) 42%, transparent), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 95% 90%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%),
+      #050505;
+  }
+  .fondo .nombre-gigante {
+    position: absolute; right: -2vw; top: 14%;
+    font-size: clamp(7rem, 22vw, 20rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.05em;
+    color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--acento) 55%, transparent);
+    white-space: nowrap; user-select: none;
+  }
+  .contenido-portada {
+    position: absolute; left: var(--margen); right: var(--margen); bottom: clamp(70px, 11vh, 110px);
+    max-width: 760px;
+  }
+  .ceja { margin: 0 0 10px; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--blanco); }
+  .contenido-portada h1, .contenido-portada h2 {
+    margin: 0 0 14px; font-size: clamp(2.5rem, 6.2vw, 4.75rem); font-weight: 800;
+    line-height: 1.0; letter-spacing: -0.025em; color: var(--blanco);
+  }
+  .contenido-portada p.texto { margin: 0 0 26px; max-width: 56ch; color: var(--gris-claro); font-size: 1.125rem; }
+
+  .controles {
+    position: absolute; right: var(--margen); bottom: clamp(70px, 11vh, 110px); z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .controles .pausa {
+    width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+    background: transparent; color: var(--blanco); display: grid; place-items: center;
+  }
+  .controles .pausa svg { width: 16px; height: 16px; }
+  .barra {
+    width: 46px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer;
+    display: flex; align-items: center;
+  }
+  .barra span { display: block; width: 100%; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+  .barra span i { display: block; height: 100%; width: 0; background: var(--blanco); }
+  .barra.vista span i { width: 100%; }
+  .barra.activa span i { animation: llenar var(--duracion, 7s) linear forwards; }
+  .portada.pausada .barra.activa span i { animation-play-state: paused; }
+  @keyframes llenar { to { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .diapositiva { transition: none; }
+    .barra.activa span i { animation: none; width: 100%; }
   }
 
-  .miniaturas { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-  .miniaturas button {
-    width: 92px; aspect-ratio: 16 / 9; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer;
-    border: 2px solid transparent; background: var(--asfalto-oscuro); color: var(--blanco);
+  /* --- Secciones ------------------------------------------------------------------- */
+  .seccion { padding: 84px var(--margen) 0; }
+  .titulo-seccion { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+  .titulo-seccion h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--blanco); }
+  .titulo-seccion a { font-weight: 700; text-decoration: none; color: var(--gris-claro); }
+  .titulo-seccion a:hover { color: var(--blanco); }
+
+  /* Filas que se deslizan de lado, con flechas */
+  .fila-envoltura { position: relative; }
+  .fila {
+    display: grid; grid-auto-flow: column; grid-auto-columns: var(--ancho-tarjeta, minmax(280px, 1fr));
+    gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding-bottom: 4px;
   }
-  .miniaturas button[aria-current="true"] { border-color: var(--amarillo); }
-  .miniaturas img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .miniaturas svg { width: 22px; height: 22px; }
-
-  .texto h3 { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.05; }
-  .meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 16px; color: var(--gris); }
-  .resumen { margin: 0 0 18px; max-width: 60ch; }
-  .texto h4 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; }
-  .texto ul { margin: 0 0 18px; padding-left: 1.15em; }
-  .texto li { margin: 0 0 6px; }
-  .texto li::marker { color: var(--amarillo); }
-  .hecho-con { margin: 0 0 20px; color: var(--gris); }
-  .hecho-con strong { color: var(--blanco); font-weight: 600; }
-
-  /* El estado es una señal: amarilla (en obra), verde (lista), azul (escuela) */
-  .estado {
-    display: inline-block; border-radius: 6px; padding: 2px;
-    font-size: 0.875rem; font-weight: 800; line-height: 1;
+  .fila::-webkit-scrollbar { display: none; }
+  .fila > * { scroll-snap-align: start; }
+  .flechas { display: flex; gap: 8px; }
+  .flechas button {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--panel-claro); color: var(--blanco); display: grid; place-items: center;
   }
-  .estado span { display: block; border: 2px solid currentColor; border-radius: 4px; padding: 6px 9px 4px; }
-  .estado-desarrollo { background: var(--amarillo); color: #1c1c1a; }
-  .estado-terminado { background: var(--verde); color: var(--blanco); }
-  .estado-escuela { background: var(--azul); color: var(--blanco); }
+  .flechas[hidden] { display: none; }
+  .flechas button:disabled { opacity: 0.35; cursor: default; }
+  .flechas svg { width: 18px; height: 18px; }
 
-  .enlaces { display: flex; flex-wrap: wrap; gap: 10px; }
-  .boton {
-    display: inline-block; text-decoration: none; font-weight: 800;
-    padding: 11px 16px 9px; border-radius: 8px;
-    background: var(--blanco); color: #1c1c1a;
-  }
-  .boton:hover { background: var(--amarillo); }
+  /* Novedades */
+  .noticia { text-decoration: none; color: inherit; display: block; min-width: 0; }
+  .noticia .imagen { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--panel); margin-bottom: 14px; }
+  .noticia .imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .noticia:hover .imagen img { transform: scale(1.04); }
+  .noticia .proyecto { font-size: 0.9375rem; font-weight: 700; color: var(--gris); margin: 0 0 4px; }
+  .noticia h3 { margin: 0 0 8px; font-size: 1.1875rem; font-weight: 500; line-height: 1.3; color: var(--blanco); }
+  .noticia time { font-size: 0.9375rem; color: var(--gris); }
 
-  /* --- Herramientas y contacto ------------------------------------------------------ */
-  .herramientas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .herramientas li {
-    padding: 8px 14px 6px; border-radius: 6px;
-    background: var(--asfalto-claro); font-weight: 600;
+  .relleno {
+    width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 16px;
+    background:
+      radial-gradient(ellipse 80% 90% at 75% 20%, color-mix(in srgb, var(--acento, #888) 35%, transparent), transparent 70%),
+      var(--panel);
+    font-weight: 800; letter-spacing: -0.02em; color: color-mix(in srgb, var(--acento, #888) 70%, #fff);
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1;
   }
 
-  .contacto { padding-bottom: 72px; }
-  .contacto .senal { animation: none; max-width: 560px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
-  .contacto h2 { margin: 0; }
-  .contacto .destinos { margin-top: 18px; padding-top: 18px; }
-  .pie { color: var(--gris); font-size: 0.9375rem; margin: 28px 0 0; }
+  /* --- Un proyecto: como la sección de cada juego -------------------------------------- */
+  .proyecto { position: relative; margin-top: 84px; }
+  .escenario { position: relative; min-height: min(78vh, 720px); display: flex; align-items: flex-end; overflow: hidden; }
+  .escenario:has(.fondo.vacio) { min-height: min(60vh, 560px); }
+  .escenario .fondo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .escenario .contenido { position: relative; z-index: 2; padding: 0 var(--margen) 56px; max-width: calc(720px + var(--margen)); }
+  .etiqueta { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 700; color: var(--gris); }
+  .etiqueta::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--punto); }
+  .escenario h2 { margin: 0 0 14px; font-size: clamp(2.4rem, 5.4vw, 4.1rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1; color: var(--blanco); }
+  .escenario .resumen { margin: 0 0 24px; color: var(--gris-claro); max-width: 58ch; }
 
-  @media (max-width: 820px) {
-    .proyecto { grid-template-columns: 1fr; }
-    .portada { padding-top: 64px; }
-    .senal-poste::before, .senal-poste::after { height: calc(40% + 70px); }
-    .bio { margin-top: 100px; }
-    .carril { margin: 56px 0; }
+  .detalle { padding: 34px var(--margen) 0; }
+  .detalle h3 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--blanco); }
+  .detalle .titulo-fila { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 18px; }
+  .detalle .fila { --ancho-tarjeta: minmax(260px, 340px); }
+  .detalle .fila + .titulo-fila { margin-top: 40px; }
+  .punto-clave {
+    background: var(--panel); border-radius: 12px; padding: 22px 22px 24px; min-height: 170px;
+    display: flex; flex-direction: column; gap: 14px; color: var(--texto);
+  }
+  .punto-clave .linea-color { width: 34px; height: 4px; border-radius: 4px; background: var(--acento); }
+  .punto-clave p { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+  .captura { padding: 0; border: 0; cursor: zoom-in; border-radius: 12px; overflow: hidden; background: var(--panel); aspect-ratio: 16 / 9; }
+  .captura img { width: 100%; height: 100%; object-fit: cover; }
+  .hecho-con { margin: 26px 0 0; color: var(--gris); }
+  .hecho-con strong { color: var(--texto); font-weight: 700; }
+
+  /* --- Todos mis proyectos (como la biblioteca de juegos) ---------------------------------- */
+  .biblioteca { --ancho-tarjeta: minmax(190px, 1fr); }
+  .tapa { display: block; text-decoration: none; color: inherit; min-width: 0; }
+  .tapa .imagen { aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--panel); margin-bottom: 12px; }
+  .tapa .imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .tapa:hover .imagen img { transform: scale(1.04); }
+  .tapa .relleno { font-size: clamp(1.4rem, 2.4vw, 2rem); align-content: end; justify-items: start; text-align: left; padding: 18px; }
+  .tapa h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; color: var(--blanco); }
+  .tapa p { margin: 2px 0 0; font-size: 0.9375rem; color: var(--gris); }
+
+  /* --- Herramientas y contacto ---------------------------------------------------------- */
+  .herramientas { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .herramientas li { padding: 12px 20px; border-radius: 1000px; background: var(--panel-claro); font-weight: 700; }
+
+  .contacto {
+    margin: 84px var(--margen) 0; padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+    border-radius: 18px; background: var(--panel); text-align: center;
+  }
+  .contacto h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; color: var(--blanco); }
+  .contacto p { margin: 0 auto 26px; max-width: 52ch; color: var(--gris-claro); }
+  .contacto .botones { justify-content: center; }
+
+  .pie {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding: 40px var(--margen) 48px; color: var(--gris); font-size: 0.9375rem;
+  }
+  .pie a { text-decoration: none; }
+  .pie a:hover { color: var(--blanco); }
+
+  /* --- Visor de video e imágenes --------------------------------------------------------- */
+  dialog.visor {
+    width: min(1200px, 94vw); padding: 0; border: 0; border-radius: 14px; overflow: hidden;
+    background: #000; color: var(--blanco);
+  }
+  dialog.visor::backdrop { background: rgba(0, 0, 0, 0.85); }
+  .visor .marco { aspect-ratio: 16 / 9; }
+  .visor iframe, .visor video, .visor img { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
+  .visor .cerrar {
+    position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+    border: 0; background: rgba(0, 0, 0, 0.6); color: var(--blanco); cursor: pointer; font-size: 1.4rem; line-height: 1;
+  }
+
+  /* --- Celular ----------------------------------------------------------------------- */
+  @media (max-width: 860px) {
+    .encabezado { grid-template-columns: 1fr auto auto; }
+    .menu {
+      display: none; position: absolute; top: 76px; left: 0; right: 0;
+      flex-direction: column; gap: 0; padding: 8px var(--margen) 20px; background: rgba(0, 0, 0, 0.96);
+    }
+    .menu.abierto { display: flex; }
+    .menu a { display: block; padding: 14px 0; font-size: 1.05rem; }
+    .boton-menu {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+      border: 0; background: transparent; color: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea); cursor: pointer;
+    }
+    .boton-menu svg { width: 18px; height: 18px; }
+    .controles { left: var(--margen); right: auto; bottom: 26px; }
+    .contenido-portada { bottom: 80px; }
+    .fondo::after { background: linear-gradient(0deg, #000 8%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.2) 100%); }
+    .fondo .nombre-gigante { top: 10%; }
+    .flechas { display: none; }
+    .fila { grid-auto-columns: 78%; }
+    .biblioteca { grid-auto-columns: 46%; }
+    .detalle .fila { grid-auto-columns: 82%; }
   }
 </style>
 </head>
 <body>
-  <nav class="idioma" aria-label="Idioma / Language">
-    <button type="button" data-idioma="es">ES</button>
-    <button type="button" data-idioma="en">EN</button>
-  </nav>
-
-  <header class="portada contenedor">
-    <div class="senal-poste">
-      <div class="senal">
-        <div class="senal-marco">
-          <div class="senal-cabeza">
-            <div>
-              <h1 id="nombre"></h1>
-              <p class="rol" id="rol"></p>
-            </div>
-            <svg class="escudo" viewBox="0 0 60 68" aria-hidden="true">
-              <path d="M30 2c9 5 19 6 28 3v25c0 19-12 31-28 36C14 61 2 49 2 30V5c9 3 19 2 28-3z" fill="#f4f6f1"/>
-              <text x="30" y="42" text-anchor="middle" font-family="Overpass, system-ui, sans-serif" font-weight="800" font-size="22" fill="#1c1c1a">FM</text>
-            </svg>
-          </div>
-          <ul class="destinos" id="destinos"></ul>
-        </div>
+  <header class="encabezado" id="encabezado">
+    <a class="marca" href="#inicio" aria-label="Inicio">
+      <svg viewBox="0 0 60 68" aria-hidden="true">
+        <path d="M30 2c9 5 19 6 28 3v25c0 19-12 31-28 36C14 61 2 49 2 30V5c9 3 19 2 28-3z" fill="#fdfdfd"/>
+        <text x="30" y="42" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="22" fill="#000">FM</text>
+      </svg>
+      <span id="marca-nombre"></span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu" id="menu">
+        <li><a href="#novedades" data-texto="novedades"></a></li>
+        <li><a href="#proyectos" data-texto="proyectos"></a></li>
+        <li><a href="#herramientas" data-texto="herramientas"></a></li>
+        <li><a href="#contacto" data-texto="contacto"></a></li>
+      </ul>
+    </nav>
+    <div class="acciones">
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es">ES</button>
+        <button type="button" data-idioma="en">EN</button>
       </div>
+      <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu" data-etiqueta="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <p class="bio" id="bio"></p>
   </header>
 
-  <main class="contenedor">
-    <hr class="carril">
-    <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos" data-texto="proyectos"></h2>
-      <p class="seccion-nota" data-texto="proyectosNota"></p>
-      <div id="lista-proyectos"></div>
-    </section>
+  <main id="inicio">
+    <section class="portada" id="portada" aria-roledescription="carrusel" aria-label="Destacados"></section>
 
-    <hr class="carril">
-    <section aria-labelledby="titulo-herramientas">
-      <h2 id="titulo-herramientas" data-texto="herramientas"></h2>
-      <p class="seccion-nota" data-texto="herramientasNota"></p>
-      <ul class="herramientas" id="herramientas"></ul>
-    </section>
-
-    <hr class="carril">
-    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="senal">
-        <div class="senal-marco">
-          <h2 id="titulo-contacto" data-texto="contacto"></h2>
-          <ul class="destinos" id="destinos-contacto"></ul>
-        </div>
+    <section class="seccion" id="novedades" aria-labelledby="titulo-novedades">
+      <div class="titulo-seccion">
+        <h2 id="titulo-novedades" data-texto="novedades"></h2>
+        <div class="flechas" data-fila="fila-novedades"></div>
       </div>
-      <p class="pie" id="pie"></p>
+      <div class="fila" id="fila-novedades"></div>
+    </section>
+
+    <div id="proyectos"></div>
+
+    <section class="seccion" aria-labelledby="titulo-biblioteca">
+      <div class="titulo-seccion">
+        <h2 id="titulo-biblioteca" data-texto="todos"></h2>
+        <div class="flechas" data-fila="fila-biblioteca"></div>
+      </div>
+      <div class="fila biblioteca" id="fila-biblioteca"></div>
+    </section>
+
+    <section class="seccion" id="herramientas" aria-labelledby="titulo-herramientas">
+      <div class="titulo-seccion"><h2 id="titulo-herramientas" data-texto="herramientas"></h2></div>
+      <ul class="herramientas" id="lista-herramientas"></ul>
+    </section>
+
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto" data-texto="contactoTitulo"></h2>
+      <p data-texto="contactoTexto"></p>
+      <div class="botones" id="botones-contacto"></div>
     </section>
   </main>
 
+  <footer class="pie">
+    <span id="pie-nombre"></span>
+    <span id="pie-fecha"></span>
+  </footer>
+
+  <dialog class="visor" id="visor">
+    <button type="button" class="cerrar" id="cerrar-visor" data-etiqueta="cerrar">&times;</button>
+    <div class="marco" id="marco-visor"></div>
+  </dialog>
+
 <script>
-  // Textos fijos de la página.
   const UI = {
     es: {
-      proyectos: "Proyectos",
-      proyectosNota: "Lo que he hecho y en lo que estoy trabajando.",
-      herramientas: "Herramientas",
-      herramientasNota: "Con lo que trabajo día a día.",
-      contacto: "Contacto",
-      destacado: "Lo más importante",
-      hechoCon: "Hecho con",
-      verProyectos: "Proyectos",
-      escribeme: "Escríbeme",
-      estudio: "FM Game Studio",
+      novedades: "Novedades", proyectos: "Proyectos", herramientas: "Herramientas", contacto: "Contacto",
+      todos: "Todos mis proyectos", verProyecto: "Ver proyecto", verVideo: "Ver video", verProyectos: "Ver proyectos",
+      destacado: "Lo más importante", capturas: "Capturas", hechoCon: "Hecho con",
       estado: { desarrollo: "En desarrollo", terminado: "Terminado", escuela: "Proyecto escolar" },
-      video: "Video",
-      imagen: "Imagen",
-      verMedio: "Ver",
-      pie: "Portafolio actualizado por última vez en",
-      sinContacto: "Pronto agregaré mis datos de contacto."
+      contactoTitulo: "¿Hablamos?", contactoTexto: "Si te interesa mi trabajo o quieres hacer algo juntos, escríbeme.",
+      escribeme: "Escríbeme", sinContacto: "Pronto agregaré mis datos de contacto.",
+      actualizado: "Actualizado el", pausar: "Pausar", reanudar: "Reanudar", diapositiva: "Ir a la diapositiva",
+      anterior: "Anterior", siguiente: "Siguiente", menu: "Menú", cerrar: "Cerrar", ampliar: "Ver captura"
     },
     en: {
-      proyectos: "Projects",
-      proyectosNota: "What I've made and what I'm working on.",
-      herramientas: "Tools",
-      herramientasNota: "What I work with every day.",
-      contacto: "Contact",
-      destacado: "Highlights",
-      hechoCon: "Made with",
-      verProyectos: "Projects",
-      escribeme: "Email me",
-      estudio: "FM Game Studio",
+      novedades: "Latest", proyectos: "Projects", herramientas: "Tools", contacto: "Contact",
+      todos: "All my projects", verProyecto: "View project", verVideo: "Watch video", verProyectos: "View projects",
+      destacado: "Highlights", capturas: "Screenshots", hechoCon: "Made with",
       estado: { desarrollo: "In development", terminado: "Finished", escuela: "School project" },
-      video: "Video",
-      imagen: "Image",
-      verMedio: "Show",
-      pie: "Portfolio last updated on",
-      sinContacto: "Contact details coming soon."
+      contactoTitulo: "Let's talk", contactoTexto: "If you like my work or want to make something together, send me a message.",
+      escribeme: "Email me", sinContacto: "Contact details coming soon.",
+      actualizado: "Updated on", pausar: "Pause", reanudar: "Resume", diapositiva: "Go to slide",
+      anterior: "Previous", siguiente: "Next", menu: "Menu", cerrar: "Close", ampliar: "View screenshot"
     }
   };
-
-  const FLECHA_ABAJO = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v16M5.5 12.5 13 20l7.5-7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const FLECHA_DIAGONAL = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 19 19 7M9 7h10v10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const COLOR_ESTADO = { desarrollo: "var(--desarrollo)", terminado: "var(--terminado)", escuela: "var(--escuela)" };
+  const ICONO = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
+    pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',
+    izquierda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    derecha: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const DURACION_DIAPOSITIVA = 7; // segundos
+  const pocoMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let idioma = "es";
+  let diapositiva = 0;
+  let pausado = pocoMovimiento;
 
-  function escapar(texto) {
-    return String(texto ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  // { es, en } -> el texto en el idioma actual (si falta el inglés, usa el español).
+  // --- Utilidades ---------------------------------------------------------------------
+  const escapar = texto => String(texto ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function t(valor) {
     if (valor == null) return "";
     if (typeof valor === "string" || Array.isArray(valor)) return valor;
-    return valor[idioma] ?? valor.es ?? "";
+    return valor[idioma] || valor.es || "";
+  }
+  const textos = () => UI[idioma];
+  const idDe = p => p.id || p.titulo.toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-");
+  const youtube = url => (String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
+  const esVideoArchivo = url => /\.(mp4|webm)(\?|$)/i.test(url || "");
+  function fecha(iso) {
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? escapar(iso) : d.toLocaleDateString(idioma === "es" ? "es-MX" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+  // El fondo de una diapositiva o sección: la imagen, o la luz del color del proyecto.
+  function htmlFondo(imagen, nombre, video) {
+    if (video && esVideoArchivo(video))
+      return '<div class="fondo"><video src="' + escapar(video) + '" autoplay muted loop playsinline' + (imagen ? ' poster="' + escapar(imagen) + '"' : "") + "></video></div>";
+    if (imagen) return '<div class="fondo" style="background-image:url(\'' + escapar(imagen) + '\')"></div>';
+    return '<div class="fondo vacio"><span class="nombre-gigante" aria-hidden="true">' + escapar(nombre) + "</span></div>";
+  }
+  function botonVideo(p, clase) {
+    if (!p.video) return "";
+    return '<button type="button" class="pildora ' + clase + '" data-video="' + escapar(p.video) + '">' + ICONO.play + escapar(textos().verVideo) + "</button>";
+  }
+  function botonesEnlaces(p) {
+    return (p.enlaces || []).filter(e => e.url).map(e =>
+      '<a class="pildora contorno" href="' + escapar(e.url) + '" target="_blank" rel="noopener">' + escapar(t(e.texto)) + "</a>").join("");
   }
 
-  // Enlace de YouTube -> reproductor. Un .mp4/.webm -> video normal.
-  function medioDeVideo(url) {
-    const id = (url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
-    if (id) return { tipo: "youtube", src: "https://www.youtube-nocookie.com/embed/" + id };
-    return { tipo: "video", src: url };
-  }
+  // --- Portada (carrusel) ---------------------------------------------------------------
+  function pintarPortada() {
+    const tx = textos();
+    const diapositivas = [{ tipo: "perfil" }].concat(PROYECTOS.filter(p => p.enPortada).map(p => ({ tipo: "proyecto", p })));
+    const html = diapositivas.map((d, i) => {
+      if (d.tipo === "perfil") {
+        return '<div class="diapositiva" style="--acento:#e8e8e8" aria-roledescription="diapositiva">' +
+          htmlFondo(PERFIL.fondo, "FM") +
+          '<div class="contenido-portada">' +
+            '<p class="ceja">' + escapar(t(PERFIL.rol)) + "</p>" +
+            "<h1>" + escapar(PERFIL.nombre) + "</h1>" +
+            '<p class="texto">' + escapar(t(PERFIL.bio)) + "</p>" +
+            '<div class="botones"><a class="pildora" href="#proyectos">' + escapar(tx.verProyectos) + "</a>" +
+            '<a class="pildora contorno" href="#contacto">' + escapar(tx.contacto) + "</a></div>" +
+          "</div></div>";
+      }
+      const p = d.p;
+      return '<div class="diapositiva" style="--acento:' + escapar(p.color || "#e8e8e8") + '" aria-roledescription="diapositiva">' +
+        htmlFondo(p.fondo, p.titulo) +
+        '<div class="contenido-portada">' +
+          '<p class="ceja">' + escapar(p.titulo) + "</p>" +
+          "<h2>" + escapar(t(p.eslogan) || p.titulo) + "</h2>" +
+          '<div class="botones"><a class="pildora" href="#' + escapar(idDe(p)) + '">' + escapar(tx.verProyecto) + "</a>" +
+          (botonVideo(p, "contorno") || botonesEnlaces(p)) + "</div>" +
+        "</div></div>";
+    }).join("");
 
-  function htmlDeMedio(medio, titulo) {
-    if (!medio) return '<div class="sin-imagen" aria-hidden="true">' + escapar(titulo) + "</div>";
-    if (medio.tipo === "youtube")
-      return '<iframe src="' + escapar(medio.src) + '" title="' + escapar(titulo) + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    if (medio.tipo === "video")
-      return '<video src="' + escapar(medio.src) + '" controls preload="metadata"></video>';
-    return '<img src="' + escapar(medio.src) + '" alt="' + escapar(titulo) + '" loading="lazy">';
-  }
-
-  function destino(texto, url, externo) {
-    return '<li><a href="' + escapar(url) + '"' + (externo ? ' target="_blank" rel="noopener"' : "") + ">" +
-      (externo ? FLECHA_DIAGONAL : FLECHA_ABAJO) + "<span>" + escapar(texto) + "</span></a></li>";
-  }
-
-  function htmlDeProyecto(p, indice) {
-    const medios = [];
-    if (p.video) medios.push(medioDeVideo(p.video));
-    (p.imagenes || []).forEach(src => medios.push({ tipo: "imagen", src }));
-
-    const textos = UI[idioma];
-    const destacado = t(p.destacado) || [];
-    const miniaturas = medios.length > 1
-      ? '<div class="miniaturas">' + medios.map((m, i) =>
-          '<button type="button" data-proyecto="' + indice + '" data-medio="' + i + '" aria-current="' + (i === 0) + '" aria-label="' +
-          escapar(textos.verMedio + " " + (m.tipo === "imagen" ? textos.imagen : textos.video) + " " + (i + 1)) + '">' +
-          (m.tipo === "imagen" ? '<img src="' + escapar(m.src) + '" alt="">' : ICONO_PLAY) + "</button>").join("") + "</div>"
+    const controles = diapositivas.length > 1
+      ? '<div class="controles"><button type="button" class="pausa" id="pausa"></button>' +
+        diapositivas.map((_, i) => '<button type="button" class="barra" data-diapositiva="' + i + '" aria-label="' +
+          escapar(tx.diapositiva + " " + (i + 1)) + '"><span><i></i></span></button>').join("") + "</div>"
       : "";
+    const portada = document.getElementById("portada");
+    portada.style.setProperty("--duracion", DURACION_DIAPOSITIVA + "s");
+    portada.innerHTML = html + controles;
+    mostrarDiapositiva(Math.min(diapositiva, diapositivas.length - 1));
+  }
 
-    const estado = p.estado in textos.estado ? p.estado : "desarrollo";
-    return '<article class="proyecto">' +
-      '<div class="medios"><div class="pantalla" id="pantalla-' + indice + '">' + htmlDeMedio(medios[0], p.titulo) + "</div>" + miniaturas + "</div>" +
-      '<div class="texto">' +
-        "<h3>" + escapar(p.titulo) + "</h3>" +
-        '<div class="meta"><span class="estado estado-' + estado + '"><span>' + escapar(textos.estado[estado]) + "</span></span>" +
-          (p.anio ? "<span>" + escapar(p.anio) + "</span>" : "") + "</div>" +
-        '<p class="resumen">' + escapar(t(p.resumen)) + "</p>" +
-        (destacado.length ? "<h4>" + escapar(textos.destacado) + "</h4><ul>" + destacado.map(d => "<li>" + escapar(d) + "</li>").join("") + "</ul>" : "") +
-        ((p.tecnologias || []).length ? '<p class="hecho-con"><strong>' + escapar(textos.hechoCon) + ":</strong> " + escapar(p.tecnologias.join(", ")) + "</p>" : "") +
-        ((p.enlaces || []).filter(e => e.url).length ? '<div class="enlaces">' + p.enlaces.filter(e => e.url).map(e =>
-          '<a class="boton" href="' + escapar(e.url) + '" target="_blank" rel="noopener">' + escapar(t(e.texto)) + "</a>").join("") + "</div>" : "") +
-      "</div></article>";
+  function mostrarDiapositiva(i) {
+    const portada = document.getElementById("portada");
+    const todas = portada.querySelectorAll(".diapositiva");
+    if (!todas.length) return;
+    diapositiva = (i + todas.length) % todas.length;
+    todas.forEach((d, n) => { d.classList.toggle("activa", n === diapositiva); d.setAttribute("aria-hidden", String(n !== diapositiva)); d.inert = n !== diapositiva; });
+    portada.querySelectorAll(".barra").forEach((b, n) => {
+      b.classList.remove("activa");
+      b.classList.toggle("vista", n < diapositiva);
+      b.setAttribute("aria-current", String(n === diapositiva));
+    });
+    const activa = portada.querySelector('.barra[data-diapositiva="' + diapositiva + '"]');
+    if (activa) { void activa.offsetWidth; activa.classList.add("activa"); }
+    actualizarPausa();
+  }
+
+  function actualizarPausa() {
+    const portada = document.getElementById("portada");
+    portada.classList.toggle("pausada", pausado);
+    const boton = document.getElementById("pausa");
+    if (!boton) return;
+    boton.innerHTML = pausado ? ICONO.play : ICONO.pausa;
+    boton.setAttribute("aria-label", pausado ? textos().reanudar : textos().pausar);
+  }
+
+  // --- Novedades ---------------------------------------------------------------------
+  function pintarNovedades() {
+    const lista = NOVEDADES.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 5);
+    document.getElementById("novedades").hidden = lista.length === 0;
+    document.getElementById("fila-novedades").innerHTML = lista.map(n => {
+      const p = PROYECTOS.find(x => x.titulo === n.proyecto);
+      const destino = n.url || (p ? "#" + idDe(p) : "#proyectos");
+      const externo = /^https?:/.test(destino);
+      return '<a class="noticia" href="' + escapar(destino) + '"' + (externo ? ' target="_blank" rel="noopener"' : "") +
+        ' style="--acento:' + escapar(p ? p.color : "#e8e8e8") + '">' +
+        '<div class="imagen">' + (n.imagen ? '<img src="' + escapar(n.imagen) + '" alt="" loading="lazy">' : '<div class="relleno">' + escapar(n.proyecto) + "</div>") + "</div>" +
+        '<p class="proyecto">' + escapar(n.proyecto) + "</p>" +
+        "<h3>" + escapar(t(n.titulo)) + "</h3>" +
+        '<time datetime="' + escapar(n.fecha) + '">' + fecha(n.fecha) + "</time></a>";
+    }).join("");
+  }
+
+  // --- Proyectos ------------------------------------------------------------------------
+  function pintarProyectos() {
+    const tx = textos();
+    document.getElementById("proyectos").innerHTML = PROYECTOS.map((p, indice) => {
+      const id = idDe(p);
+      const estado = p.estado in tx.estado ? p.estado : "desarrollo";
+      const puntos = (t(p.destacado) || []).map(x => typeof x === "string" ? { texto: x } : { texto: t(x.texto), imagen: x.imagen });
+      const capturas = p.imagenes || [];
+      let detalle = "";
+      if (puntos.length) {
+        detalle += '<div class="titulo-fila"><h3>' + escapar(tx.destacado) + '</h3><div class="flechas" data-fila="puntos-' + indice + '"></div></div>' +
+          '<div class="fila" id="puntos-' + indice + '">' + puntos.map(x =>
+            '<article class="punto-clave">' +
+              (x.imagen ? '<img src="' + escapar(x.imagen) + '" alt="" loading="lazy" style="border-radius:8px;aspect-ratio:16/9;object-fit:cover">' : '<span class="linea-color"></span>') +
+              "<p>" + escapar(x.texto) + "</p></article>").join("") + "</div>";
+      }
+      if (capturas.length) {
+        detalle += '<div class="titulo-fila"><h3>' + escapar(tx.capturas) + '</h3><div class="flechas" data-fila="capturas-' + indice + '"></div></div>' +
+          '<div class="fila" id="capturas-' + indice + '">' + capturas.map((src, n) =>
+            '<button type="button" class="captura" data-imagen="' + escapar(src) + '" aria-label="' + escapar(tx.ampliar + " " + (n + 1)) + '">' +
+            '<img src="' + escapar(src) + '" alt="" loading="lazy"></button>').join("") + "</div>";
+      }
+      if ((p.tecnologias || []).length)
+        detalle += '<p class="hecho-con"><strong>' + escapar(tx.hechoCon) + ":</strong> " + escapar(p.tecnologias.join(", ")) + "</p>";
+
+      return '<section class="proyecto" id="' + escapar(id) + '" style="--acento:' + escapar(p.color || "#e8e8e8") + ";--punto:" + COLOR_ESTADO[estado] + '" aria-labelledby="titulo-' + escapar(id) + '">' +
+        '<div class="escenario">' + htmlFondo(p.fondo, p.titulo, p.video) +
+          '<div class="contenido">' +
+            '<p class="etiqueta">' + escapar(tx.estado[estado]) + (p.anio ? ", " + escapar(p.anio) : "") + "</p>" +
+            '<h2 id="titulo-' + escapar(id) + '">' + escapar(p.titulo) + "</h2>" +
+            '<p class="resumen">' + escapar(t(p.resumen)) + "</p>" +
+            '<div class="botones">' + botonVideo(p, "blanca") + botonesEnlaces(p) + "</div>" +
+          "</div></div>" +
+        (detalle ? '<div class="detalle">' + detalle + "</div>" : "") +
+      "</section>";
+    }).join("");
+  }
+
+  function pintarBiblioteca() {
+    const tx = textos();
+    document.getElementById("fila-biblioteca").innerHTML = PROYECTOS.map(p => {
+      const estado = p.estado in tx.estado ? p.estado : "desarrollo";
+      return '<a class="tapa" href="#' + escapar(idDe(p)) + '" style="--acento:' + escapar(p.color || "#e8e8e8") + '">' +
+        '<div class="imagen">' + (p.portada ? '<img src="' + escapar(p.portada) + '" alt="" loading="lazy">' : '<div class="relleno">' + escapar(p.titulo) + "</div>") + "</div>" +
+        "<h3>" + escapar(p.titulo) + "</h3><p>" + escapar(tx.estado[estado]) + "</p></a>";
+    }).join("");
+  }
+
+  function pintarContacto() {
+    const tx = textos();
+    let botones = "";
+    if (PERFIL.correo) botones += '<a class="pildora" href="mailto:' + escapar(PERFIL.correo) + '">' + escapar(tx.escribeme) + "</a>";
+    [["GitHub", PERFIL.github], ["itch.io", PERFIL.itch], ["LinkedIn", PERFIL.linkedin], ["FM Game Studio", PERFIL.estudio]].forEach(([nombre, url]) => {
+      if (url) botones += '<a class="pildora contorno" href="' + escapar(url) + '" target="_blank" rel="noopener">' + escapar(nombre) + "</a>";
+    });
+    document.getElementById("botones-contacto").innerHTML = botones || "<p>" + escapar(tx.sinContacto) + "</p>";
+    document.getElementById("lista-herramientas").innerHTML = (PERFIL.herramientas || []).map(h => "<li>" + escapar(h) + "</li>").join("");
+  }
+
+  // Flechas de las filas: solo si hay más tarjetas de las que caben.
+  function pintarFlechas() {
+    document.querySelectorAll(".flechas[data-fila]").forEach(flechas => {
+      const fila = document.getElementById(flechas.dataset.fila);
+      if (!fila) return;
+      flechas.innerHTML = '<button type="button" data-mover="-1" aria-label="' + escapar(textos().anterior) + '">' + ICONO.izquierda + "</button>" +
+        '<button type="button" data-mover="1" aria-label="' + escapar(textos().siguiente) + '">' + ICONO.derecha + "</button>";
+      const actualizar = () => {
+        const [izq, der] = flechas.querySelectorAll("button");
+        izq.disabled = fila.scrollLeft <= 2;
+        der.disabled = fila.scrollLeft + fila.clientWidth >= fila.scrollWidth - 2;
+        flechas.hidden = fila.scrollWidth <= fila.clientWidth + 2;
+      };
+      fila.addEventListener("scroll", actualizar, { passive: true });
+      flechas.addEventListener("click", e => {
+        const boton = e.target.closest("button");
+        if (boton) fila.scrollBy({ left: Number(boton.dataset.mover) * fila.clientWidth * 0.85, behavior: pocoMovimiento ? "auto" : "smooth" });
+      });
+      actualizar();
+    });
   }
 
   function pintar() {
-    const textos = UI[idioma];
+    const tx = textos();
     document.documentElement.lang = idioma;
     document.title = PERFIL.nombre + " | " + t(PERFIL.rol);
-    document.querySelectorAll("[data-texto]").forEach(el => { el.textContent = textos[el.dataset.texto]; });
+    document.querySelectorAll("[data-texto]").forEach(el => { el.textContent = tx[el.dataset.texto]; });
+    document.querySelectorAll("[data-etiqueta]").forEach(el => el.setAttribute("aria-label", tx[el.dataset.etiqueta]));
     document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma)));
-
-    document.getElementById("nombre").textContent = PERFIL.nombre;
-    document.getElementById("rol").textContent = t(PERFIL.rol);
-    document.getElementById("bio").textContent = t(PERFIL.bio);
-
-    // Los destinos de la señal grande (solo los que tengan enlace).
-    let destinos = destino(textos.verProyectos, "#proyectos", false);
-    if (PERFIL.github) destinos += destino("GitHub", PERFIL.github, true);
-    if (PERFIL.itch) destinos += destino("itch.io", PERFIL.itch, true);
-    destinos += destino(textos.contacto, "#contacto", false);
-    document.getElementById("destinos").innerHTML = destinos;
-
-    document.getElementById("lista-proyectos").innerHTML =
-      PROYECTOS.map(htmlDeProyecto).join('<hr class="carril">');
-
-    document.getElementById("herramientas").innerHTML =
-      (PERFIL.herramientas || []).map(h => "<li>" + escapar(h) + "</li>").join("");
-
-    let contacto = "";
-    if (PERFIL.correo) contacto += destino(textos.escribeme, "mailto:" + PERFIL.correo, true);
-    if (PERFIL.github) contacto += destino("GitHub", PERFIL.github, true);
-    if (PERFIL.itch) contacto += destino("itch.io", PERFIL.itch, true);
-    if (PERFIL.linkedin) contacto += destino("LinkedIn", PERFIL.linkedin, true);
-    if (PERFIL.estudio) contacto += destino(textos.estudio, PERFIL.estudio, true);
-    document.getElementById("destinos-contacto").innerHTML =
-      contacto || '<li><span>' + escapar(textos.sinContacto) + "</span></li>";
-
-    const fecha = new Date(document.lastModified);
-    document.getElementById("pie").textContent = textos.pie + " " +
-      fecha.toLocaleDateString(idioma === "es" ? "es-MX" : "en-US", { year: "numeric", month: "long", day: "numeric" }) + ".";
+    document.getElementById("marca-nombre").textContent = PERFIL.nombre;
+    document.getElementById("pie-nombre").textContent = "© " + new Date().getFullYear() + " " + PERFIL.nombre;
+    document.getElementById("pie-fecha").textContent = tx.actualizado + " " +
+      new Date(document.lastModified).toLocaleDateString(idioma === "es" ? "es-MX" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+    pintarPortada();
+    pintarNovedades();
+    pintarProyectos();
+    pintarBiblioteca();
+    pintarContacto();
+    pintarFlechas();
   }
 
-  // Clic en una miniatura: cambia lo que se ve en la pantalla grande.
-  document.addEventListener("click", evento => {
-    const boton = evento.target.closest(".miniaturas button");
-    if (!boton) return;
-    const p = PROYECTOS[Number(boton.dataset.proyecto)];
-    const medios = [];
-    if (p.video) medios.push(medioDeVideo(p.video));
-    (p.imagenes || []).forEach(src => medios.push({ tipo: "imagen", src }));
-    document.getElementById("pantalla-" + boton.dataset.proyecto).innerHTML = htmlDeMedio(medios[Number(boton.dataset.medio)], p.titulo);
-    boton.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(b === boton)));
+  // --- Eventos -----------------------------------------------------------------------
+  const visor = document.getElementById("visor");
+  const marcoVisor = document.getElementById("marco-visor");
+  function abrirVisor(html) {
+    marcoVisor.innerHTML = html;
+    if (typeof visor.showModal === "function") visor.showModal(); else visor.setAttribute("open", "");
+  }
+  function cerrarVisor() { marcoVisor.innerHTML = ""; if (visor.open) visor.close(); }
+  visor.addEventListener("close", () => { marcoVisor.innerHTML = ""; });
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  document.getElementById("cerrar-visor").addEventListener("click", cerrarVisor);
+
+  document.addEventListener("click", e => {
+    const video = e.target.closest("[data-video]");
+    if (video) {
+      const id = youtube(video.dataset.video);
+      pausado = true; actualizarPausa();
+      abrirVisor(id
+        ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        : '<video src="' + escapar(video.dataset.video) + '" controls autoplay></video>');
+      return;
+    }
+    const captura = e.target.closest("[data-imagen]");
+    if (captura) { abrirVisor('<img src="' + escapar(captura.dataset.imagen) + '" alt="">'); return; }
+    const barra = e.target.closest(".barra");
+    if (barra) { mostrarDiapositiva(Number(barra.dataset.diapositiva)); return; }
+    if (e.target.closest("#pausa")) { pausado = !pausado; actualizarPausa(); return; }
+    if (e.target.closest(".menu a")) cerrarMenu();
   });
 
-  // Idioma: el que elegiste la última vez, o el del navegador.
+  // Al terminar de llenarse la barra, pasa a la siguiente diapositiva.
+  document.getElementById("portada").addEventListener("animationend", e => {
+    if (e.animationName === "llenar" && !pausado) mostrarDiapositiva(diapositiva + 1);
+  });
+
+  const encabezado = document.getElementById("encabezado");
+  const alDesplazar = () => encabezado.classList.toggle("solido", window.scrollY > 40);
+  window.addEventListener("scroll", alDesplazar, { passive: true });
+  alDesplazar();
+
+  const menu = document.getElementById("menu");
+  const botonMenu = document.getElementById("boton-menu");
+  function cerrarMenu() { menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false"); }
+  botonMenu.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+  });
+
   document.querySelectorAll("[data-idioma]").forEach(boton => boton.addEventListener("click", () => {
     idioma = boton.dataset.idioma;
-    try { localStorage.setItem("idioma", idioma); } catch (e) {}
+    try { localStorage.setItem("idioma", idioma); } catch (err) {}
     pintar();
   }));
-  try { idioma = localStorage.getItem("idioma") || ""; } catch (e) { idioma = ""; }
+  try { idioma = localStorage.getItem("idioma") || ""; } catch (err) { idioma = ""; }
   if (!UI[idioma]) idioma = (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
 
   pintar();

@@ -1,8 +1,13 @@
-Pon aquí las capturas y videos de tus proyectos.
+Pon aquí las imágenes y videos de tus proyectos.
 
-- Imágenes: .jpg o .webp de unos 1600 px de ancho (por ejemplo btl-1.jpg).
-- Videos: mejor súbelos a YouTube y pega el enlace en index.html.
-  Si usas un .mp4 aquí, que sea corto (menos de 50 MB).
+- fondo:    imagen horizontal grande (1920 x 1080), para la portada y la sección del proyecto.
+- portada:  imagen vertical (800 x 1000), para "Todos mis proyectos".
+- imagenes: capturas horizontales (1600 x 900).
+- Novedades: una imagen horizontal (1600 x 900) por novedad.
 
-Luego, en index.html, agrégalas al proyecto:
+Usa .jpg o .webp para que cargue rápido. Los videos, mejor en YouTube
+(pega el enlace en index.html). Un .mp4 corto aquí se usa como fondo animado.
+
+Ejemplo en index.html:
+    fondo: "img/btl-fondo.jpg", portada: "img/btl-portada.jpg",
     imagenes: ["img/btl-1.jpg", "img/btl-2.jpg"],
